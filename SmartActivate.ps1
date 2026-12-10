@@ -23,6 +23,8 @@ $keys = @{
     "Office 2013" = "YC7DK-G2NP3-2QQC3-J6H88-GVGXT"
 }
 
+## ... (Keep the beginning as is)
+
 # 3. Search for Office installation path and version
 $possiblePaths = @(
     "C:\Program Files\Microsoft Office\Office16",
@@ -48,6 +50,7 @@ foreach ($path in $possiblePaths) {
                     $product = Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\ProductReleaseIDs" -ErrorAction SilentlyContinue
                     if ($product.ReleaseIds -match "2021") { $officeVersion = "Office 2021" }
                     elseif ($product.ReleaseIds -match "2019") { $officeVersion = "Office 2019" }
+                    elseif ($product.ReleaseIds -match "365") { $officeVersion = "Office 365" }
                     else { $officeVersion = "Office 2016" }
                 } elseif ($verNum -eq "15") {
                     $officeVersion = "Office 2013"
@@ -61,6 +64,8 @@ foreach ($path in $possiblePaths) {
         break
     }
 }
+
+# ... (Keep the rest as is)
 
 if (-not $osppPath) {
     Write-Host "[-] Could not find Microsoft Office installation (ospp.vbs)." -ForegroundColor Red
